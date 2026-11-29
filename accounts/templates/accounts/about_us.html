@@ -1,0 +1,162 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}About Us • Forever Fest{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static  'css\about_us.css' %}">
+
+<section class="about-hero">
+  <div class="about-hero-content">
+    <span class="about-badge">About Forever Fest</span>
+    <h1>Connecting College Events, Students, and Opportunities in One Platform</h1>
+    <p>
+      Forever Fest is a smart college event management system designed to simplify
+      event discovery, registrations, and management for students and administrators.
+      Our platform brings multiple college festivals, workshops, competitions, and
+      cultural events together in one place.
+    </p>
+  </div>
+</section>
+
+<section class="about-intro">
+  <div class="about-container">
+    <div class="about-text">
+      <h2>Who We Are</h2>
+      <p>
+        Forever Fest is a centralized platform built to solve the problem of scattered
+        college event information. Students often miss important updates, registration
+        deadlines, and event opportunities because information is spread across different
+        sources. Our system bridges this gap by offering one user-friendly portal for
+        all event-related activities.
+      </p>
+      <p>
+        The system is developed using modern web technologies to provide an efficient,
+        responsive, and organized experience for both students and college administrators.
+      </p>
+    </div>
+
+    <div class="about-image-card">
+      <img src="{% static 'image/logo.png' %}" alt="Forever Fest" />
+    </div>
+  </div>
+</section>
+
+<section class="about-mission-vision">
+  <div class="about-container mission-grid">
+    <div class="mission-card">
+      <h3>Our Mission</h3>
+      <p>
+        To provide a single digital platform where students can easily discover,
+        explore, and register for college events while helping organizers manage
+        events efficiently and professionally.
+      </p>
+    </div>
+
+    <div class="mission-card">
+      <h3>Our Vision</h3>
+      <p>
+        To become a trusted and innovative college event ecosystem that enhances
+        student participation, improves event coordination, and builds a vibrant
+        campus community across colleges.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="about-features-section">
+  <div class="about-container">
+    <div class="section-heading">
+      <h2>What Our System Offers</h2>
+      <p>Powerful features that make event management easy, fast, and organized.</p>
+    </div>
+
+    <div class="about-features-grid">
+      <div class="about-feature-card">
+        <h4>Event Discovery</h4>
+        <p>Students can browse upcoming college events, fests, workshops, and competitions in one place.</p>
+      </div>
+
+      <div class="about-feature-card">
+        <h4>Easy Registration</h4>
+        <p>Users can register for events quickly through a smooth and simple registration process.</p>
+      </div>
+
+      <div class="about-feature-card">
+        <h4>Admin Management</h4>
+        <p>Administrators can create, update, delete, and manage events through a dedicated dashboard.</p>
+      </div>
+
+      <div class="about-feature-card">
+        <h4>Centralized Information</h4>
+        <p>All important event details like date, time, venue, and registration status are available in one system.</p>
+      </div>
+
+      <div class="about-feature-card">
+        <h4>Better Communication</h4>
+        <p>The platform improves communication between colleges, event organizers, and students.</p>
+      </div>
+
+      <div class="about-feature-card">
+        <h4>Modern Experience</h4>
+        <p>A responsive and attractive interface ensures a smooth experience across devices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-objective">
+  <div class="about-container objective-box">
+    <h2>Our Objective</h2>
+    <p>
+      The main objective of Forever Fest is to digitize and streamline the college event
+      process. From event announcement to registration and management, our system reduces
+      manual work, saves time, improves coordination, and increases student engagement.
+    </p>
+  </div>
+</section>
+
+<section class="about-team-section">
+  <div class="about-container">
+    <div class="section-heading">
+      <h2>Why Forever Fest?</h2>
+      <p>
+        Because college events are more than activities — they are opportunities for
+        learning, networking, creativity, talent, and growth.
+      </p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <span>01</span>
+        <h4>Student Friendly</h4>
+        <p>Easy navigation and quick access to event details and registrations.</p>
+      </div>
+
+      <div class="why-card">
+        <span>02</span>
+        <h4>Organizer Friendly</h4>
+        <p>Simple event management tools for administrators and organizers.</p>
+      </div>
+
+      <div class="why-card">
+        <span>03</span>
+        <h4>Efficient & Reliable</h4>
+        <p>Reduces confusion, saves effort, and keeps event records organized.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-cta">
+  <div class="about-container cta-box">
+    <h2>Be a Part of Forever Fest</h2>
+    <p>
+      Explore exciting college events, connect with opportunities, and experience
+      smarter event management with Forever Fest.
+    </p>
+    <a href="{% url 'colleges:college_event_portal' %}" class="about-btn">Explore Events</a>
+  </div>
+</section>
+
+{% endblock %}

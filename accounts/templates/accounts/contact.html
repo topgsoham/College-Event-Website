@@ -1,0 +1,110 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us • Forever Fest{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+<section class="contact-hero">
+  <div class="contact-hero-content">
+    <span class="contact-badge">Contact Forever Fest</span>
+    <h1>We’d Love to Hear From You</h1>
+    <p>
+      Have questions about events, registrations, sponsorships, or support?
+      Reach out to us and our team will help you as soon as possible.
+    </p>
+  </div>
+</section>
+
+<section class="contact-main">
+  <div class="contact-container">
+
+    <div class="contact-info-card">
+      <h2>Support Information</h2>
+      <p class="contact-info-text">
+        Connect with Forever Fest for event support, registration queries,
+        admin help, and sponsorship opportunities.
+      </p>
+
+      <div class="contact-info-list">
+        <div class="contact-info-item">
+          <h4>Email</h4>
+          <p>foreverfest@gmail.com</p>
+        </div>
+
+        <div class="contact-info-item">
+          <h4>Phone</h4>
+          <p>+91 98765 43210</p>
+        </div>
+
+        <div class="contact-info-item">
+          <h4>Location</h4>
+          <p>Mumbai, Maharashtra, India</p>
+        </div>
+
+        <div class="contact-info-item chatbot-box">
+          <h4>Chatbot Support</h4>
+          <p>Available 24/7 for instant assistance, basic event guidance, and quick answers.</p>
+        </div>
+
+        <div class="contact-info-item">
+          <h4>Human Support</h4>
+          <p>Monday – Saturday<br>10:00 AM – 7:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <h2>Send Us a Message</h2>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="{% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" class="contact-form">
+        {% csrf_token %}
+
+        <div class="form-row">
+          {{ form.name }}
+          {{ form.email }}
+        </div>
+
+        <div class="form-row">
+          {{ form.subject }}
+          {{ form.phone }}
+        </div>
+
+        {{ form.message }}
+
+        <button type="submit" class="contact-btn">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact-help-strip">
+  <div class="contact-container help-strip-inner">
+    <div class="help-box">
+      <h3>Need Event Help?</h3>
+      <p>We help students with registrations, schedules, and participation-related queries.</p>
+    </div>
+
+    <div class="help-box">
+      <h3>Admin Assistance</h3>
+      <p>College admins can contact us for dashboard support and event management guidance.</p>
+    </div>
+
+    <div class="help-box">
+      <h3>Sponsorship Queries</h3>
+      <p>Want to partner with Forever Fest? Reach out to us for branding and sponsorship opportunities.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

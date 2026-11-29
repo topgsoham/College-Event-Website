@@ -1,0 +1,337 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Forever Fest{% endblock %}</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+   <header class="navbar">
+  <div class="left-section">
+    <!-- Hamburger -->
+    <button class="menu-icon" id="menuTrigger" aria-controls="sideMenu" aria-expanded="false" aria-label="Open menu">
+      &#9776;
+    </button>
+    <!-- Side Drawer -->
+    <nav class="side-menu" id="sideMenu" aria-hidden="true">
+  {# ===== ADMIN MENU (custom AdminProfile session) ===== #}
+  {% if request.session.admin_id %}
+    <div class="side-title">Welcome, Admin!</div>
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'events:admin_create_event' %}">Create Event</a>
+    <a href="{% url 'events:admin_manage_events' %}">Manage Events</a>
+   <a href="{% url 'registrations:admin_registrations_overview' %}">Registrations (Update)</a>
+    <a href="{% url 'events:sponsorship_hub' %}">Sponsorship</a>
+    <a href="{% url 'events:admin_analytics' %}">Insights / Analytics</a>
+    <a href="{% url 'events:admin_event_reviews' %}">Event Reviews</a>
+    <a href="{% url 'events:admin_event_ugc' %}">Event Ugc</a>
+
+    <hr>
+    <a href="{% url 'admin_logout' %}" class="logout-link">Logout</a>
+
+  {# ===== USER MENU (custom UserProfile session) ===== #}
+  {% elif request.session.user_id %}
+    <div class="side-title">
+      {% if account_user %}Welcome, {{ account_user.username }}!{% else %}Welcome!{% endif %}
+    </div>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'events:events_page' %}">Events</a>
+    <a href="{% url 'ugc:my_ugc' %}">My UGC</a>
+    <hr>
+    <a href="{% url 'logout' %}" class="logout-link">Logout</a>
+
+  {# ===== PUBLIC MENU ===== #}
+  {% else %}
+    <div class="side-title">Menu</div>
+    <a href="{% url 'admin_login' %}">Admin Login</a>
+    <a href="{% url 'login' %}">User Login</a>
+    <a href="{% url 'events:sponsorship_hub' %}">Sponsorship</a>
+  {% endif %}
+</nav>
+    <!-- Overlay (click to close) -->
+    <div id="overlay" class="overlay" hidden></div>
+
+            <img src="{% static 'image/logo.png' %}" alt="Logo" />
+            <div class="site-title"><h1>Forever Fest</h1></div>
+
+        </div>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'colleges:college_event_portal' %}">Events</a>
+            <a href="{% url 'about_us' %}">About Us</a>
+            <a href="{% url 'contact_us' %}">Contact</a>
+        </nav>
+<form class="search-bar" method="get" action="{% url 'search' %}" id="searchForm" autocomplete="off">
+  <input
+    type="text"
+    name="q"
+    id="searchInput"
+    placeholder="Search colleges or events…"
+    hx-get="{% url 'search_suggest' %}"
+    hx-trigger="keyup changed delay:300ms"
+    hx-target="#searchSuggest"
+    hx-swap="innerHTML"
+  >
+  <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+</form>
+<div class="search-suggest" id="searchSuggest"></div>
+
+        <div class="right-section">
+         <div class="nav-buttons">
+
+        {# ----- Custom Admin session (AdminProfile) ----- #}
+        {% if request.session.admin_id %}
+        <a href="{% url 'admin_dashboard' %}" class="btn admin">Admin Dashboard</a>
+        <a href="{% url 'admin_logout' %}" class="btn login">Logout</a>
+
+        {# ----- Custom User session (UserProfile) ----- #}
+        {% elif request.session.user_id %}
+        {% if account_user %}
+        <span class="user-welcome">Hi, {{ account_user.username }}</span>
+        &nbsp;
+        {% endif %}
+        <a href="{% url 'dashboard' %}" class="btn login">Dashboard</a>
+        <a href="{% url 'logout' %}" class="btn admin">Logout</a>
+
+         {# ----- Visitor (not logged in) ----- #}
+         {% else %}
+         <a href="{% url 'login' %}" class="btn login">Login</a>
+         <a href="{% url 'admin_login' %}" class="btn admin">Admin</a>
+         {% endif %}
+
+         </div>
+        </div>
+    </header>
+
+<!-- Overlay -->
+  <div id="overlay" class="overlay" hidden></div>
+
+    {% block content %}{% endblock %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+   <script>
+document.addEventListener('DOMContentLoaded', function(){
+  const drawer  = document.getElementById('sideMenu');
+  const overlay = document.getElementById('overlay');
+  const trigger = document.getElementById('menuTrigger');
+
+  if (!drawer || !overlay || !trigger) {
+    console.warn('Side menu: required elements not found (sideMenu / overlay / menuTrigger).');
+    return;
+  }
+
+  function openMenu(){
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+    overlay.hidden = false;
+    requestAnimationFrame(()=> overlay.classList.add('show'));
+  }
+  function closeMenu(){
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    overlay.classList.remove('show');
+    setTimeout(()=>{ overlay.hidden = true; }, 250);
+  }
+  function toggleMenu(){
+    drawer.classList.contains('open') ? closeMenu() : openMenu();
+  }
+
+  // open/close handlers
+  trigger.addEventListener('click', toggleMenu);
+  overlay.addEventListener('click', closeMenu);
+
+  // ESC to close
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeMenu();
+  });
+
+  // close when a link is clicked
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+});
+</script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const group = document.querySelector('.btn-group');
+    if (!group) return;
+
+    const [userBtn, adminBtn] = group.querySelectorAll('.btn');
+
+    const setActive = (active) => {
+      [userBtn, adminBtn].forEach(b => b.classList.remove('active', 'btn-primary'));
+      [userBtn, adminBtn].forEach(b => b.classList.add('btn-light'));
+      active.classList.remove('btn-light');
+      active.classList.add('btn-primary', 'active');
+    };
+
+    userBtn?.addEventListener('click', () => setActive(userBtn));
+    adminBtn?.addEventListener('click', () => setActive(adminBtn));
+  });
+</script>
+
+<script>
+  document.querySelector('.subscribe-form')?.addEventListener('submit', function (e) {
+    const email = this.querySelector('input[type="email"]');
+    if (!email.value || !email.checkValidity()) {
+      e.preventDefault();
+      email.focus();
+    }
+  });
+</script>
+
+  <script>
+    function hideAllPages() {
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active', 'fade-in');
+      });
+    }
+    function showEvents(id) {
+      hideAllPages();
+      const el = document.getElementById(id);
+      el.classList.add('active');
+      void el.offsetWidth; // restart animation
+      el.classList.add('fade-in');
+    }
+    function showColleges() {
+      hideAllPages();
+      const home = document.getElementById('colleges-page');
+      home.classList.add('active');
+      void home.offsetWidth;
+      home.classList.add('fade-in');
+    }
+  </script>
+
+
+<!-- Chatbot Button -->
+<div class="chatbot-toggle" id="chatbotToggle">
+  💬
+</div>
+
+<!-- Chatbot Box -->
+<div class="chatbot-box" id="chatbotBox">
+  <div class="chatbot-header">
+    <div>
+      <h4>Forever Fest Bot</h4>
+      <p>Online • 24/7 Support</p>
+    </div>
+    <button id="chatbotClose">×</button>
+  </div>
+
+  <div class="chatbot-body" id="chatbotBody">
+    <div class="bot-message">
+      Hi 👋 Welcome to Forever Fest. How can I help you today?
+    </div>
+  </div>
+
+  <div class="chatbot-suggestions">
+    <button class="suggestion-btn" onclick="sendSuggestion('How do I register for an event?')">
+      Event Registration
+    </button>
+    <button class="suggestion-btn" onclick="sendSuggestion('How can admin login?')">
+      Admin Login
+    </button>
+    <button class="suggestion-btn" onclick="sendSuggestion('What are support timings?')">
+      Support Timings
+    </button>
+  </div>
+
+  <div class="chatbot-input-area">
+    <input type="text" id="chatbotInput" placeholder="Type your message..." />
+    <button id="chatbotSend">Send</button>
+  </div>
+</div>
+<script>
+  const chatbotToggle = document.getElementById("chatbotToggle");
+  const chatbotBox = document.getElementById("chatbotBox");
+  const chatbotClose = document.getElementById("chatbotClose");
+  const chatbotSend = document.getElementById("chatbotSend");
+  const chatbotInput = document.getElementById("chatbotInput");
+  const chatbotBody = document.getElementById("chatbotBody");
+
+  chatbotToggle.addEventListener("click", () => {
+    chatbotBox.classList.toggle("active");
+  });
+
+  chatbotClose.addEventListener("click", () => {
+    chatbotBox.classList.remove("active");
+  });
+
+  chatbotSend.addEventListener("click", sendMessage);
+  chatbotInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      sendMessage();
+    }
+  });
+
+  function addMessage(text, sender) {
+    const msg = document.createElement("div");
+    msg.className = sender === "user" ? "user-message" : "bot-message";
+    msg.textContent = text;
+    chatbotBody.appendChild(msg);
+    chatbotBody.scrollTop = chatbotBody.scrollHeight;
+  }
+
+  function sendSuggestion(text) {
+    chatbotInput.value = text;
+    sendMessage();
+  }
+
+  function sendMessage() {
+    const userText = chatbotInput.value.trim();
+    if (!userText) return;
+
+    addMessage(userText, "user");
+    chatbotInput.value = "";
+
+    setTimeout(() => {
+      const reply = getBotReply(userText.toLowerCase());
+      addMessage(reply, "bot");
+    }, 500);
+  }
+
+  function getBotReply(message) {
+    if (message.includes("register") || message.includes("registration")) {
+      return "To register for an event, go to the Events section, choose your event, and click Register. Fill in your details and submit.";
+    }
+
+    if (message.includes("admin") && message.includes("login")) {
+      return "Admins can log in using the Admin button in the navbar. After login, they can manage events through the admin dashboard.";
+    }
+
+    if (message.includes("support") || message.includes("timing") || message.includes("hours")) {
+      return "Chatbot support is available 24/7. Human support is available Monday to Saturday, 10:00 AM to 7:00 PM.";
+    }
+
+    if (message.includes("contact") || message.includes("email") || message.includes("phone")) {
+      return "You can contact Forever Fest through the Contact page. Email: foreverfest10@gmail.com | Phone: +91 98765 43210.";
+    }
+
+    if (message.includes("event")) {
+      return "You can explore all upcoming college events in the Events section. There you can view details, dates, and registration options.";
+    }
+
+    if (message.includes("sponsorship") || message.includes("sponsor")) {
+      return "For sponsorship opportunities, please use the Contact page and mention your query under sponsorship. Our team will get back to you.";
+    }
+
+    if (message.includes("hello") || message.includes("hi") || message.includes("hey")) {
+      return "Hello 👋 How can I help you with Forever Fest today?";
+    }
+
+    return "I can help with event registration, admin login, support timings, sponsorship, and contact details. Please ask one of these.";
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+/* =========================
+   ABOUT US PAGE
+========================= */
+
+.about-hero {
+  width: calc(100% - 34px);
+  max-width: 1240px;
+  margin: 18px auto 40px;
+  padding: 80px 30px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(210, 202, 221, 0.95), rgba(180, 159, 176, 0.88));
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(91, 41, 134, 0.18);
+}
+
+.about-hero-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.about-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.about-hero h1 {
+  font-size: 3rem;
+  line-height: 1.15;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.about-hero p {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.94);
+}
+
+.about-container {
+  width: calc(100% - 34px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.about-intro {
+  padding: 30px 0 60px;
+  background: #ffffff;
+}
+
+.about-intro .about-container {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.about-text h2,
+.section-heading h2,
+.objective-box h2,
+.cta-box h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1b1530;
+  margin-bottom: 14px;
+}
+
+.about-text p,
+.section-heading p,
+.objective-box p,
+.cta-box p {
+  color: #6f6885;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.about-image-card {
+  background: linear-gradient(180deg, #fff 0%, #faf3ff 100%);
+  border: 1px solid #eee4f7;
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: 0 12px 30px rgba(70, 40, 100, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.about-image-card img {
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.about-mission-vision {
+  padding: 10px 0 70px;
+  background: #ffffff;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.mission-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fcf6ff 100%);
+  border: 1px solid #ede3f8;
+  border-radius: 22px;
+  padding: 30px 24px;
+  box-shadow: 0 10px 24px rgba(70, 40, 100, 0.08);
+  transition: 0.25s ease;
+}
+
+.mission-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(70, 40, 100, 0.12);
+}
+
+.mission-card h3 {
+  font-size: 1.5rem;
+  color: #533f77;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.mission-card p {
+  color: #5f5872;
+  line-height: 1.8;
+}
+
+.about-features-section {
+  padding: 80px 0;
+  background: linear-gradient(180deg, #faf6ff 0%, #f7efff 100%);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 34px;
+}
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-feature-card {
+  background: #ffffff;
+  border: 1px solid #ede4f7;
+  border-radius: 22px;
+  padding: 26px 22px;
+  box-shadow: 0 10px 24px rgba(70, 40, 100, 0.08);
+  transition: 0.25s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(70, 40, 100, 0.12);
+}
+
+.about-feature-card h4 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1b1530;
+  margin-bottom: 10px;
+}
+
+.about-feature-card p {
+  color: #665f79;
+  line-height: 1.7;
+  font-size: 0.97rem;
+}
+
+.about-objective {
+  padding: 75px 0;
+  background: #ffffff;
+}
+
+.objective-box {
+  max-width: 950px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff, #fbf5ff);
+  padding: 42px 28px;
+  border-radius: 24px;
+  border: 1px solid #ede3f8;
+  box-shadow: 0 12px 28px rgba(70, 40, 100, 0.08);
+}
+
+.about-team-section {
+  padding: 80px 0;
+  background: #ffffff;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.why-card {
+  background: linear-gradient(180deg, #fff 0%, #fcf6ff 100%);
+  border: 1px solid #ece3f7;
+  border-radius: 22px;
+  padding: 28px 22px;
+  box-shadow: 0 10px 24px rgba(70, 40, 100, 0.08);
+  transition: 0.25s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+}
+
+.why-card span {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3e3b42, #968491);
+  color: #fff;
+  font-weight: 800;
+  line-height: 48px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.why-card h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1b1530;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  color: #665f79;
+  line-height: 1.7;
+}
+
+.about-cta {
+  padding: 20px 0 90px;
+  background: #ffffff;
+}
+
+.cta-box {
+  max-width: 920px;
+  text-align: center;
+  padding: 50px 28px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(170, 159, 185, 0.95), rgba(189, 160, 183, 0.88));
+  color: #ffffff;
+  box-shadow: 0 20px 45px rgba(91, 41, 134, 0.18);
+}
+
+.cta-box h2,
+.cta-box p {
+  color: #fff;
+}
+
+.about-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #fff;
+  color: #6d28d9;
+  font-weight: 800;
+  padding: 14px 28px;
+  border-radius: 999px;
+  transition: 0.25s ease;
+}
+
+.about-btn:hover {
+  transform: translateY(-2px);
+  background: #fff7ff;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+  .about-intro .about-container,
+  .mission-grid,
+  .about-features-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .about-text h2,
+  .section-heading h2,
+  .objective-box h2,
+  .cta-box h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero,
+  .about-container {
+    width: calc(100% - 20px);
+  }
+
+  .about-hero {
+    padding: 60px 20px;
+    border-radius: 22px;
+  }
+
+  .about-hero h1 {
+    font-size: 2rem;
+  }
+
+  .about-hero p {
+    font-size: 0.96rem;
+  }
+
+  .about-image-card {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .about-badge {
+    font-size: 12px;
+  }
+
+  .about-text h2,
+  .section-heading h2,
+  .objective-box h2,
+  .cta-box h2 {
+    font-size: 1.5rem;
+  }
+
+  .about-feature-card,
+  .mission-card,
+  .why-card {
+    padding: 22px 18px;
+  }
+}
